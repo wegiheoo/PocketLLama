@@ -30,7 +30,9 @@ jobs:
 
       - name: Install NDK 27 and CMake 3.22.1
         run: |
-          sdkmanager --install "ndk;27.0.12077973" "cmake;3.22.1"
+          SDKMGR="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMGR" --licenses > /dev/null
+          "$SDKMGR" --install "ndk;27.0.12077973" "cmake;3.22.1"
 
       - name: Check prebuilt llama.cpp libs
         run: |
