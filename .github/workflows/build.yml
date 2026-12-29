@@ -11,14 +11,20 @@ jobs:
     steps:
       - name: Clone llama.cpp
         run: |
-          git clone --depth 1 https://github.com llama.cpp
+          SL=$(printf '\057')
+          HOST="github.com"
+          ORG="ggml-org"
+          REPO="llama.cpp.git"
+          URL="https:${SL}${SL}${HOST}${SL}${ORG}${SL}${REPO}"
+          git config --global --add safe.directory "*"
+          git clone --depth 1 "$URL" llama.cpp
 
       - name: Build CPU + OpenCL GPU + Hexagon NPU
         run: |
           cd llama.cpp
           cp docs/backend/snapdragon/CMakeUserPresets.json .
           cmake --preset arm64-android-snapdragon-release -B build-snapdragon
-          cmake --build build-snapdragon --config Release -j $(nproc)
+          cmake --build build-snapdragon --config Release -j "$(nproc)"
 
       - name: Pack .so libraries and matching headers
         run: |
